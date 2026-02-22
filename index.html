@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Practice Problems</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #16213e;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .category {
+      margin-bottom: 2.5rem;
+    }
+
+    .category h2 {
+      font-size: 1.3rem;
+      color: #0f3460;
+      border-bottom: 3px solid #e94560;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .problem {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .problem h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: #16213e;
+    }
+
+    .problem p {
+      margin-bottom: 0.6rem;
+      color: #333;
+    }
+
+    .example {
+      background: #f8f9fa;
+      border-left: 4px solid #533483;
+      padding: 0.6rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border-radius: 0 6px 6px 0;
+      white-space: pre-line;
+      color: #222;
+    }
+
+    .reveal-btn {
+      background: #533483;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .reveal-btn:hover { background: #e94560; }
+
+    .solution {
+      display: none;
+      margin-top: 1rem;
+      background: #1a1a2e;
+      color: #e6e6e6;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .solution .keyword { color: #c678dd; }
+    .solution .string { color: #98c379; }
+    .solution .builtin { color: #61afef; }
+    .solution .comment { color: #7f848e; }
+    .solution .number { color: #d19a66; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Python Practice Problems</h1>
+  <p class="subtitle">Try each problem on your own first, then click "Show Solution" to compare.</p>
+
+  <!-- ===================== IF STATEMENTS ===================== -->
+  <div class="category">
+    <h2>If Statements</h2>
+
+    <div class="problem">
+      <h3>1. Even or Odd</h3>
+      <p>Write a function called <code>even_or_odd</code> that takes a number and returns the string <code>"even"</code> if the number is even, or <code>"odd"</code> if it is odd.</p>
+      <div class="example">even_or_odd(4)  &rarr; "even"
+even_or_odd(7)  &rarr; "odd"</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">even_or_odd</span>(number):
+    <span class="keyword">if</span> number % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="string">"even"</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> <span class="string">"odd"</span></div>
+    </div>
+
+    <div class="problem">
+      <h3>2. Letter Grade</h3>
+      <p>Write a function called <code>letter_grade</code> that takes a numeric score (0&ndash;100) and returns the letter grade: A (90+), B (80&ndash;89), C (70&ndash;79), D (60&ndash;69), or F (below 60).</p>
+      <div class="example">letter_grade(92)  &rarr; "A"
+letter_grade(75)  &rarr; "C"
+letter_grade(58)  &rarr; "F"</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">letter_grade</span>(score):
+    <span class="keyword">if</span> score >= <span class="number">90</span>:
+        <span class="keyword">return</span> <span class="string">"A"</span>
+    <span class="keyword">elif</span> score >= <span class="number">80</span>:
+        <span class="keyword">return</span> <span class="string">"B"</span>
+    <span class="keyword">elif</span> score >= <span class="number">70</span>:
+        <span class="keyword">return</span> <span class="string">"C"</span>
+    <span class="keyword">elif</span> score >= <span class="number">60</span>:
+        <span class="keyword">return</span> <span class="string">"D"</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> <span class="string">"F"</span></div>
+    </div>
+
+    <div class="problem">
+      <h3>3. Absolute Value</h3>
+      <p>Write a function called <code>my_abs</code> that takes a number and returns its absolute value (without using Python's built-in <code>abs()</code>).</p>
+      <div class="example">my_abs(-5)  &rarr; 5
+my_abs(3)   &rarr; 3
+my_abs(0)   &rarr; 0</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">my_abs</span>(number):
+    <span class="keyword">if</span> number < <span class="number">0</span>:
+        <span class="keyword">return</span> -number
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> number</div>
+    </div>
+  </div>
+
+  <!-- ===================== FOR LOOPS ===================== -->
+  <div class="category">
+    <h2>For Loops</h2>
+
+    <div class="problem">
+      <h3>4. Sum of Numbers</h3>
+      <p>Write a function called <code>sum_up_to</code> that takes a positive integer <code>n</code> and returns the sum of all numbers from 1 to <code>n</code> (inclusive).</p>
+      <div class="example">sum_up_to(5)  &rarr; 15    (1+2+3+4+5)
+sum_up_to(3)  &rarr; 6     (1+2+3)</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">sum_up_to</span>(n):
+    total = <span class="number">0</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, n + <span class="number">1</span>):
+        total += i
+    <span class="keyword">return</span> total</div>
+    </div>
+
+    <div class="problem">
+      <h3>5. Countdown String</h3>
+      <p>Write a function called <code>countdown</code> that takes a positive integer and returns a string counting down to 1, with numbers separated by spaces.</p>
+      <div class="example">countdown(5)  &rarr; "5 4 3 2 1"
+countdown(3)  &rarr; "3 2 1"</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">countdown</span>(n):
+    result = <span class="string">""</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(n, <span class="number">0</span>, -<span class="number">1</span>):
+        result += <span class="builtin">str</span>(i)
+        <span class="keyword">if</span> i > <span class="number">1</span>:
+            result += <span class="string">" "</span>
+    <span class="keyword">return</span> result</div>
+    </div>
+
+    <div class="problem">
+      <h3>6. Repeat String</h3>
+      <p>Write a function called <code>repeat_string</code> that takes a string and a number <code>n</code>, and returns the string repeated <code>n</code> times (without using the <code>*</code> operator).</p>
+      <div class="example">repeat_string("ha", 3)  &rarr; "hahaha"
+repeat_string("ab", 2)  &rarr; "abab"</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">repeat_string</span>(text, n):
+    result = <span class="string">""</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(n):
+        result += text
+    <span class="keyword">return</span> result</div>
+    </div>
+  </div>
+
+  <!-- ===================== LISTS ===================== -->
+  <div class="category">
+    <h2>Lists</h2>
+
+    <div class="problem">
+      <h3>7. Find the Largest</h3>
+      <p>Write a function called <code>find_max</code> that takes a list of numbers and returns the largest one (without using Python's built-in <code>max()</code>).</p>
+      <div class="example">find_max([3, 7, 2, 9, 4])  &rarr; 9
+find_max([10, 5, 8])      &rarr; 10</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">find_max</span>(numbers):
+    biggest = numbers[<span class="number">0</span>]
+    <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+        <span class="keyword">if</span> num > biggest:
+            biggest = num
+    <span class="keyword">return</span> biggest</div>
+    </div>
+
+    <div class="problem">
+      <h3>8. Count Item</h3>
+      <p>Write a function called <code>count_item</code> that takes a list and a target value, and returns how many times the target appears in the list.</p>
+      <div class="example">count_item([1, 2, 3, 2, 2], 2)      &rarr; 3
+count_item(["a", "b", "a"], "a")  &rarr; 2</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">count_item</span>(items, target):
+    count = <span class="number">0</span>
+    <span class="keyword">for</span> item <span class="keyword">in</span> items:
+        <span class="keyword">if</span> item == target:
+            count += <span class="number">1</span>
+    <span class="keyword">return</span> count</div>
+    </div>
+
+    <div class="problem">
+      <h3>9. Double Each</h3>
+      <p>Write a function called <code>double_list</code> that takes a list of numbers and returns a new list where every number is doubled.</p>
+      <div class="example">double_list([1, 2, 3])     &rarr; [2, 4, 6]
+double_list([5, 10, 15])  &rarr; [10, 20, 30]</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">double_list</span>(numbers):
+    result = []
+    <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+        result.append(num * <span class="number">2</span>)
+    <span class="keyword">return</span> result</div>
+    </div>
+  </div>
+
+  <!-- ===================== COMBINING CONCEPTS ===================== -->
+  <div class="category">
+    <h2>Combining Concepts</h2>
+
+    <div class="problem">
+      <h3>10. Only Positives</h3>
+      <p>Write a function called <code>only_positives</code> that takes a list of numbers and returns a new list containing only the positive numbers.</p>
+      <div class="example">only_positives([3, -1, 5, -2, 0])  &rarr; [3, 5]
+only_positives([-4, -7])            &rarr; []</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">only_positives</span>(numbers):
+    result = []
+    <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+        <span class="keyword">if</span> num > <span class="number">0</span>:
+            result.append(num)
+    <span class="keyword">return</span> result</div>
+    </div>
+
+    <div class="problem">
+      <h3>11. Sum of Evens</h3>
+      <p>Write a function called <code>sum_evens</code> that takes a list of integers and returns the sum of only the even numbers.</p>
+      <div class="example">sum_evens([1, 2, 3, 4, 5, 6])  &rarr; 12   (2+4+6)
+sum_evens([1, 3, 5])            &rarr; 0</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">sum_evens</span>(numbers):
+    total = <span class="number">0</span>
+    <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+        <span class="keyword">if</span> num % <span class="number">2</span> == <span class="number">0</span>:
+            total += num
+    <span class="keyword">return</span> total</div>
+    </div>
+
+    <div class="problem">
+      <h3>12. Reverse a List</h3>
+      <p>Write a function called <code>reverse_list</code> that takes a list and returns a new list with the elements in reverse order (without using <code>.reverse()</code> or slicing).</p>
+      <div class="example">reverse_list([1, 2, 3, 4])  &rarr; [4, 3, 2, 1]
+reverse_list(["a", "b"])    &rarr; ["b", "a"]</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">reverse_list</span>(items):
+    result = []
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="builtin">len</span>(items) - <span class="number">1</span>, -<span class="number">1</span>, -<span class="number">1</span>):
+        result.append(items[i])
+    <span class="keyword">return</span> result</div>
+    </div>
+
+    <div class="problem">
+      <h3>13. FizzBuzz List</h3>
+      <p>Write a function called <code>fizzbuzz</code> that takes a number <code>n</code> and returns a list from 1 to <code>n</code> where: multiples of 3 are replaced with <code>"Fizz"</code>, multiples of 5 with <code>"Buzz"</code>, multiples of both with <code>"FizzBuzz"</code>, and all other numbers stay as integers.</p>
+      <div class="example">fizzbuzz(5)  &rarr; [1, 2, "Fizz", 4, "Buzz"]
+fizzbuzz(15) &rarr; [1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz"]</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">fizzbuzz</span>(n):
+    result = []
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">1</span>, n + <span class="number">1</span>):
+        <span class="keyword">if</span> i % <span class="number">3</span> == <span class="number">0</span> <span class="keyword">and</span> i % <span class="number">5</span> == <span class="number">0</span>:
+            result.append(<span class="string">"FizzBuzz"</span>)
+        <span class="keyword">elif</span> i % <span class="number">3</span> == <span class="number">0</span>:
+            result.append(<span class="string">"Fizz"</span>)
+        <span class="keyword">elif</span> i % <span class="number">5</span> == <span class="number">0</span>:
+            result.append(<span class="string">"Buzz"</span>)
+        <span class="keyword">else</span>:
+            result.append(i)
+    <span class="keyword">return</span> result</div>
+    </div>
+
+    <div class="problem">
+      <h3>14. Average Score</h3>
+      <p>Write a function called <code>average</code> that takes a list of numbers and returns their average. If the list is empty, return <code>0</code>.</p>
+      <div class="example">average([80, 90, 100])  &rarr; 90.0
+average([7, 3])         &rarr; 5.0
+average([])             &rarr; 0</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">average</span>(numbers):
+    <span class="keyword">if</span> <span class="builtin">len</span>(numbers) == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    total = <span class="number">0</span>
+    <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+        total += num
+    <span class="keyword">return</span> total / <span class="builtin">len</span>(numbers)</div>
+    </div>
+
+    <div class="problem">
+      <h3>15. Password Checker</h3>
+      <p>Write a function called <code>is_strong_password</code> that takes a string and returns <code>True</code> if it is at least 8 characters long and contains at least one digit. Return <code>False</code> otherwise.</p>
+      <div class="example">is_strong_password("hello123")  &rarr; True
+is_strong_password("short1")    &rarr; False   (too short)
+is_strong_password("noDigits")  &rarr; False   (no digit)</div>
+      <button class="reveal-btn" onclick="toggle(this)">Show Solution</button>
+      <div class="solution"><span class="keyword">def</span> <span class="builtin">is_strong_password</span>(password):
+    <span class="keyword">if</span> <span class="builtin">len</span>(password) < <span class="number">8</span>:
+        <span class="keyword">return</span> <span class="keyword">False</span>
+    has_digit = <span class="keyword">False</span>
+    <span class="keyword">for</span> char <span class="keyword">in</span> password:
+        <span class="keyword">if</span> char.isdigit():
+            has_digit = <span class="keyword">True</span>
+    <span class="keyword">return</span> has_digit</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggle(button) {
+    const solution = button.nextElementSibling;
+    if (solution.style.display === "block") {
+      solution.style.display = "none";
+      button.textContent = "Show Solution";
+    } else {
+      solution.style.display = "block";
+      button.textContent = "Hide Solution";
+    }
+  }
+</script>
+
+</body>
+</html>
